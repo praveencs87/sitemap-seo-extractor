@@ -1,0 +1,24 @@
+{
+    "actorSpecification": 1,
+    "name": "sitemap-seo-extractor",
+    "title": "Sitemap URL & SEO Metadata Extractor",
+    "description": "Crawl any XML sitemap and instantly extract comprehensive SEO metadata (Title, Description, H1s, OG Tags, Canonical) for every page.",
+    "version": "0.0",
+    "input": "./input_schema.json",
+    "dockerfile": "../Dockerfile",
+    "minMemoryMbytes": 256,
+    "maxMemoryMbytes": 1024,
+    "pricingModel": "PAY_PER_EVENT",
+    "pricingEvents": [
+        {
+            "eventName": "apify-actor-start",
+            "pricePerEvent": 0.00005,
+            "description": "Charged once when Actor starts"
+        },
+        {
+            "eventName": "seo-extracted",
+            "pricePerEvent": 0.0005,
+            "description": "Charged per URL successfully crawled and extracted"
+        }
+    ]
+}

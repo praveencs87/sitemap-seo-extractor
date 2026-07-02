@@ -1,0 +1,26 @@
+{
+    "title": "Sitemap URL & SEO Metadata Extractor Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "sitemapUrl": {
+            "title": "Sitemap URL",
+            "type": "string",
+            "description": "The direct URL to the sitemap.xml file.",
+            "editor": "textfield",
+            "default": "https://apify.com/sitemap.xml",
+            "prefill": "https://apify.com/sitemap.xml"
+        },
+        "maxUrls": {
+            "title": "Max URLs to process",
+            "type": "integer",
+            "description": "Maximum number of URLs to crawl from the sitemap.",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 50000,
+            "default": 1000,
+            "prefill": 1000
+        }
+    },
+    "required": ["sitemapUrl"]
+}
