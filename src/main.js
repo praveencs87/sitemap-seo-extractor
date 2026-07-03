@@ -1,3 +1,4 @@
+import { armKillSwitch, disarmKillSwitch } from './utils/timeoutManager.js';
 import { Actor } from 'apify';
 import { CheerioCrawler, Sitemap, log } from 'crawlee';
 
@@ -60,7 +61,9 @@ try {
     });
 
     await crawler.addRequests(urls);
+    armKillSwitch(crawler);
     await crawler.run();
+    disarmKillSwitch();
 
     log.info(`🎉 Successfully crawled and extracted SEO metadata from ${extractedCount} URLs!`);
 } catch (error) {
